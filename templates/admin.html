@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block body %}<h2>Admin Dashboard</h2>
+<div class="grid"><div class="card"><b>Total complaints</b><h1>{{ stats.total }}</h1></div>
+<div class="card"><b>Avg satisfaction</b><h1>{{ stats.sat or '-' }}/5</h1></div>
+<div class="card"><b>Avg resolution (hours)</b><h1>{{ stats.hours or '-' }}</h1></div></div>
+<div class="grid">{% for p in ['Urgent','High','Medium','Low'] %}<div class="card"><span class="tag {{p}}">{{p}}</span><h1>{{ summary.pr.get(p,0) }}</h1></div>{% endfor %}</div>
+<div class="card"><b>Department-wise priority</b><table><tr><th>Department</th><th>Urgent</th><th>High</th><th>Medium</th><th>Low</th></tr>
+{% for m in stats.matrix %}<tr><td>{{m.department}}</td><td>{{m.p_urgent}}</td><td>{{m.p_high}}</td><td>{{m.p_medium}}</td><td>{{m.p_low}}</td></tr>{% endfor %}</table></div>
+<div class="grid"><div class="card"><b>Top issues</b>{% for t in stats.top %}<div>{{t.name}} - {{t.n}}</div>{% endfor %}</div>
+<div class="card"><b>By status</b>{% for s in stats.status %}<div>{{s.status}} - {{s.n}}</div>{% endfor %}</div></div>
+<div class="card"><b>Department workload</b><table><tr><th>Department</th><th>Total</th><th>Pending</th><th>Escalated</th></tr>
+{% for d in stats.by_dept %}<tr><td>{{d.department}}</td><td>{{d.total}}</td><td>{{d.pending}}</td><td>{{d.escalated}}</td></tr>{% endfor %}</table>
+<p class="mut">Detailed analytics: Power BI connected to MySQL views <code>v_complaints</code> and <code>v_dept_workload</code>.</p></div>
+<form method="post" action="/admin/users" class="card grid"><input type="hidden" name="csrf" value="{{ csrf }}"><b>Assign role</b>
+<input name="email" type="email" placeholder="User email" required>
+<select name="role"><option>faculty</option><option>head</option><option>admin</option><option>student</option></select>
+<select name="department"><option value="">Department (for faculty/head)</option>{% for d in depts %}<option value="{{d.id}}">{{d.name}}</option>{% endfor %}</select><button>Save</button></form>
+{% include 'staff_filters.html' %}{% include 'staff_table.html' %}{% endblock %}

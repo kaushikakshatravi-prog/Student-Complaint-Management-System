@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<h2>{{ 'Faculty' if session.role=='faculty' else 'Department Head' }} Dashboard - {{ dept_name }}</h2>
+<p class="mut">Complaints of your department, urgent first. Click Open to review and update the status.</p>
+<div class="grid">{% for p in ['Urgent','High','Medium','Low'] %}<div class="card"><span class="tag {{p}}">{{p}}</span><h1>{{ summary.pr.get(p,0) }}</h1></div>{% endfor %}</div>
+<div class="grid">{% for s in ['Submitted','In Review','In Progress','Resolved','Escalated'] %}<div class="card"><b>{{s}}</b><h1>{{ summary.st.get(s,0) }}</h1></div>{% endfor %}</div>
+{% include 'staff_filters.html' %}{% include 'staff_table.html' %}{% endblock %}

@@ -1,0 +1,4 @@
+<div class="card">{% if not rows %}<p class="mut">No complaints found.</p>{% else %}
+<table><tr><th>ID</th><th>Title</th><th>Priority</th><th>Status</th><th>Date</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.complaint_code}}</td><td>{{r.title}}</td><td><span class="tag {{r.priority}}">{{r.priority}}</span></td>
+<td><span class="tag {{r.status}}">{{r.status}}</span></td><td>{{r.created_at.strftime('%d %b %Y')}}</td><td><a href="/complaint/{{r.id}}">View</a></td></tr>{% endfor %}</table>{% endif %}</div>

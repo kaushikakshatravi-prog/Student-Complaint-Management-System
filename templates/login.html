@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}<div class="card" style="max-width:400px;margin:auto"><h2>{{ title }}</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input class="full" name="email" type="email" placeholder="Email" required>
+<input class="full" name="password" type="password" placeholder="Password" required><button>Login</button></form>
+<p><a href="{{ '/register' if portal=='student' else '/faculty/register' if portal=='faculty' else '/admin/register' }}">Create {{ portal }} account</a></p>
+<p class="mut">Other logins: {% if portal!='student' %}<a href="/login">Student</a> {% endif %}{% if portal!='faculty' %}<a href="/faculty/login">Faculty</a> {% endif %}{% if portal!='admin' %}<a href="/admin/login">Admin</a>{% endif %}</p></div>{% endblock %}

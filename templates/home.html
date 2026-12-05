@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}
+<h1 style="text-align:center">Student Complaint Management System</h1>
+<p class="mut" style="text-align:center">Choose your login</p>
+<div class="grid">
+<div class="card"><h2>🎓 Student</h2><p class="mut">Submit complaints, track status, give feedback.</p><a href="/login"><button>Student Login</button></a></div>
+<div class="card"><h2>👨‍🏫 Faculty / Dept Head</h2><p class="mut">Review your department's complaints, check priority and update status.</p><a href="/faculty/login"><button>Faculty Login</button></a></div>
+<div class="card"><h2>🛡️ Admin</h2><p class="mut">Monitor all departments, statistics and users.</p><a href="/admin/login"><button>Admin Login</button></a></div>
+</div>{% endblock %}

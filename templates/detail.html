@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block body %}<div class="card"><h2>{{c.complaint_code}} — {{c.title}}</h2>
+<p><span class="tag {{c.status}}">{{c.status}}</span> <span class="tag {{c.priority}}">{{c.priority}}</span> {{c.cat}} / {{c.dept}} · by {{c.uname}}
+{% if c.is_anonymous %}<span class="tag">Confidential</span>{% endif %}</p>
+<p>{{c.description}}</p>{% if c.attachment %}<a href="/attachment/{{c.id}}" target="_blank">📎 View attachment</a>{% endif %}
+<h3>Timeline</h3>{% for u in ups %}<div>• {{u.created_at}} — <b>{{u.status}}</b>: {{u.message}}</div>{% endfor %}</div>
+{% if session.role in ('head','faculty','admin') %} <form method="post" action="/complaint/{{c.id}}/status" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><b>Update status</b><br>
+<select name="status">{% for s in head_statuses %}<option>{{s}}</option>{% endfor %}</select>
+<input name="message" placeholder="Note to student" required maxlength="500"><button>Update</button></form>{% endif %}
+{% if session.role=='student' and c.status=='Resolved' and c.user_id==session.uid %}<div class="card"><b>Feedback</b>
+{% if fb %}<p>You rated {{fb.rating}}/5 — {{fb.comment}}</p>{% else %}
+<form method="post" action="/feedback/{{c.id}}"><input type="hidden" name="csrf" value="{{ csrf }}">
+<select name="rating">{% for i in [5,4,3,2,1] %}<option>{{i}}</option>{% endfor %}</select>
+<input name="comment" placeholder="Comment" maxlength="500"><button>Send feedback</button></form>{% endif %}</div>{% endif %}{% endblock %}

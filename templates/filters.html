@@ -1,0 +1,9 @@
+{% set a = request.args %}
+<form method="get" class="card grid">
+<input name="code" placeholder="Complaint ID" value="{{ a.get('code','') }}">
+<select name="category"><option value="">Category</option>{% for c in cats %}<option value="{{c.id}}" {{ 'selected' if a.get('category')==c.id|string }}>{{c.name}}</option>{% endfor %}</select>
+<select name="department"><option value="">Department</option>{% for d in depts %}<option value="{{d.id}}" {{ 'selected' if a.get('department')==d.id|string }}>{{d.name}}</option>{% endfor %}</select>
+<select name="priority"><option value="">Priority</option>{% for p in ['Low','Medium','High','Urgent'] %}<option {{ 'selected' if a.get('priority')==p }}>{{p}}</option>{% endfor %}</select>
+<select name="status"><option value="">Status</option>{% for s in ['Submitted','In Review','In Progress','Resolved','Escalated'] %}<option {{ 'selected' if a.get('status')==s }}>{{s}}</option>{% endfor %}</select>
+<input type="date" name="from" value="{{ a.get('from','') }}"><input type="date" name="to" value="{{ a.get('to','') }}">
+<div><button>Filter</button> <a href="{{ request.path }}">Clear</a></div></form>

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block body %}<div class="card"><h2>Submit Complaint</h2>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input class="full" id="title" name="title" placeholder="Title (min 5 characters)" required minlength="5" maxlength="150">
+<textarea id="desc" name="description" rows="6" placeholder="Describe the issue in detail (min 20 characters)" required minlength="20"></textarea>
+<button type="button" class="alt" onclick="ai()">✨ AI suggestions</button><div id="hint" class="mut"></div>
+<select id="cat" name="category" required onchange="sens()"><option value="">Category</option>
+{% for c in cats %}<option value="{{c.id}}" data-s="{{c.sensitive}}">{{c.name}}</option>{% endfor %}</select>
+<select disabled><option>Department is assigned automatically from the category</option></select>
+<select id="pri" name="priority">{% for p in ['Low','Medium','High','Urgent'] %}<option>{{p}}</option>{% endfor %}</select><br>
+<label><input type="checkbox" id="anon" name="anonymous"> Submit anonymously</label><br>
+<label><input type="checkbox" id="comm" name="community"> Post to community for voting (non-sensitive issues only)</label>
+<div id="sn" class="mut" style="display:none">Sensitive category: this complaint is always kept confidential and cannot be public.</div>
+<label>Evidence (png/jpg/pdf, max 5 MB): <input type="file" name="attachment" accept=".png,.jpg,.jpeg,.pdf"></label><br>
+<button>Submit Complaint</button></form></div>
+<script>
+function sens(){const o=cat.options[cat.selectedIndex];const s=o&&o.dataset.s==="1";
+ anon.checked=s?true:anon.checked;anon.disabled=s;comm.disabled=s;if(s)comm.checked=false;sn.style.display=s?"block":"none";
+ if(s){anon.disabled=false;anon.onclick=()=>{anon.checked=true}}}
+async function ai(){const r=await fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({title:title.value,description:desc.value})});const d=await r.json();
+ cat.value=d.category_id;pri.value=d.priority;sens();
+ hint.innerHTML='Suggested: <b>'+d.category+'</b> → '+d.department+', priority <b>'+d.priority+'</b><br>'+d.tips.map(t=>'• '+t).join('<br>')}
+</script>{% endblock %}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Complaint Management System</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+<nav><b style="color:#fff">SCMS</b>
+{% if session.uid %}
+{% if session.role=='student' %}<a href="/student">My Complaints</a><a href="/submit">New Complaint</a>{% endif %}
+{% if session.role in ('head','faculty') %}<a href="/dept">Department</a>{% endif %}
+{% if session.role=='admin' %}<a href="/admin">Admin</a>{% endif %}
+<a href="/community">Community</a>
+<a href="/notifications">Notifications{% if unread %} <span class="badge">{{ unread }}</span>{% endif %}</a>
+<a href="/logout">Logout ({{ session.name }} - {{ session.role }})</a>
+{% else %}<a href="/login">Student</a><a href="/faculty/login">Faculty</a><a href="/admin/login">Admin</a>
+{% endif %}</nav><main>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>
